@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: RateLimiting
+
+  rate-limiting:
+    tokens: 10
+    refill-duration: 1
