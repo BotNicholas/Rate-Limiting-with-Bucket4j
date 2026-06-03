@@ -22,7 +22,7 @@ public class RateLimitingFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 //        String name = request.getRequestURI().split("/")[2];
         String ip = request.getRemoteAddr();
-        Bucket bucket = bucketService.resolveBucket(ip);
+        Bucket bucket = bucketService.resolveBucket("rate-limit:ip:" + ip); //this will be used in redis keys...
 
         if(bucket.tryConsume(1)) {
            filterChain.doFilter(request, response);

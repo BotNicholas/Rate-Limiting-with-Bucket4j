@@ -2,6 +2,14 @@ spring:
   application:
     name: RateLimiting
 
+  data:
+    redis:
+      port: 6380
+      host: localhost
+      username: ${REDIS_USER}
+      password: ${REDIS_USER_PASSWORD}
+      database: 0 #default one
+
   rate-limiting:
     tokens: 10
     refill-duration: 1

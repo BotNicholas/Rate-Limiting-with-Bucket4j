@@ -29,6 +29,7 @@
     <properties>
         <java.version>17</java.version>
         <bucker4j.version>8.15.0</bucker4j.version>
+        <lettuce.version>7.5.1.RELEASE</lettuce.version>
     </properties>
     <dependencies>
         <dependency>
@@ -52,10 +53,25 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
+<!-- Redis-->
+<!-- Starter can be used if you're planning to work with redis for caching etc.-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-data-redis</artifactId>-->
+<!--        </dependency>-->
 
+<!-- Otherwise you can use only the lettuce core-->
+        <dependency>
+            <groupId>io.lettuce</groupId>
+            <artifactId>lettuce-core</artifactId>
+            <version>${lettuce.version}</version>
+        </dependency>
+
+
+<!-- Bucket4j + Lettuce integration -->
         <dependency>
             <groupId>com.bucket4j</groupId>
-            <artifactId>bucket4j_jdk17-core</artifactId>
+            <artifactId>bucket4j_jdk17-lettuce</artifactId>
             <version>${bucker4j.version}</version>
             <scope>compile</scope>
         </dependency>
